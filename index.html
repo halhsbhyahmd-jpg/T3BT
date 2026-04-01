@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ ملك</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #000, #111);
+    color: white;
+    text-align: center;
+}
+
+/* PASSWORD */
+.password-screen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2') no-repeat center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.password-screen::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.password-screen * {
+    position: relative;
+    z-index: 1;
+}
+
+.password-screen input {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    margin: 10px;
+}
+
+.password-screen button {
+    padding: 10px 20px;
+    border: none;
+    background: #ff2e63;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* CONTENT */
+.content {
+    display: none;
+    margin-top: 60px;
+}
+
+.title {
+    font-size: 28px;
+    text-shadow: 0 0 10px #ff2e63;
+}
+
+/* CLOCK */
+.clock {
+    margin: 20px auto;
+    padding: 10px;
+    background: rgba(255,255,255,0.05);
+    width: 200px;
+    border-radius: 10px;
+}
+
+.time {
+    color: #00cfff;
+    font-size: 22px;
+}
+
+/* IMAGES */
+.images img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+/* POEMS */
+.poems p {
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+    margin: 8px;
+    color: #ffd1dc;
+}
+
+.poems p:nth-child(1) { animation-delay: 1s; }
+.poems p:nth-child(2) { animation-delay: 2s; }
+.poems p:nth-child(3) { animation-delay: 3s; }
+.poems p:nth-child(4) { animation-delay: 4s; }
+.poems p:nth-child(5) { animation-delay: 5s; }
+
+.final {
+    animation-delay: 6s;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div class="password-screen" id="passwordScreen">
+    <h2>🔒 ادخل كلمة السر</h2>
+    <input type="text" id="passwordInput" placeholder="اكتب الباسورد">
+    <button onclick="checkPassword()">اتفضلي يا أميرة 👑</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+    <h1 class="title">❤️ نورتي يا قلبي ❤️</h1>
+
+    <div class="clock">
+        ⏰ <span id="time" class="time"></span>
+    </div>
+
+    <div class="images">
+        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7">
+        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2">
+    </div>
+
+    <div class="poems">
+        <p>في عينيكِ وطنٌ… وفي قلبكِ أمان 💖</p>
+        <p>أحببتكِ دون سبب… وكأنكِ خُلقتِ لي ❤️</p>
+        <p>وكل ما فيّ… يشتاق لكِ أكثر 💕</p>
+        <p>وجودكِ جنبي حكاية ما بتتكررش 🌹</p>
+        <p>بحبكِ بعمق… يفوق الكلام ✨</p>
+        <p class="final">كل سنة وانتي طيبة يا أحلى حاجة حصلتلي ❤️</p>
+    </div>
+
+    <audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
+
+</div>
+
+<script>
+
+/* زر الباسورد */
+function checkPassword() {
+    let input = document.getElementById("passwordInput").value.trim();
+
+    if(input === "29/3") {
+
+        document.getElementById("passwordScreen").style.display = "none";
+        document.querySelector(".content").style.display = "block";
+
+        startClock();
+        playMusic();
+
+    } else {
+        document.getElementById("error").innerText = "❌ كلمة السر غلط";
+    }
+}
+
+/* تشغيل الموسيقى (بعد الضغط فقط) */
+function playMusic() {
+    let audio = document.getElementById("music");
+    audio.volume = 0;
+
+    audio.play().catch(err => console.log("Play blocked"));
+
+    let vol = 0;
+    let fade = setInterval(() => {
+        if(vol < 0.7) {
+            vol += 0.05;
+            audio.volume = vol;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+}
+
+/* الساعة */
+function startClock() {
+    setInterval(() => {
+        document.getElementById("time").innerText = new Date().toLocaleTimeString();
+    }, 1000);
+}
+
+</script>
+
+</body>
+</html>
